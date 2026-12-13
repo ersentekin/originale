@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Alfi">
+<meta name="theme-color" content="#15120e">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<title>Alfi ve Yavrular</title>
+<meta name="claude:search" content="Alfi ve Yavrular oyununun ilk bölümü, Sabah Parkı: köpek Alfi kayıp ördek yavrularını tek koridorlu bir parkta toplayıp göletteki annelerine götürür. Başlık ekranı, bölüm kartı, altı alan (Simit Amca'nın bankı, bisiklet yolu, gül bahçesi, söğütlü dere, gölet kıyısı), saklanan yavrular, altın tüyler, martı ve kedi tehlikesi, prosedürel müzik, kavuşma sahnesi ve yıldızlı sonuç ekranı. Klavye, oyun kolu ve dokunmatik destekli.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..900;1,9..144,600..900&family=Nunito:wght@600..900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#15120e;color:#f6ecd9;font-family:Nunito,system-ui,sans-serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:relative}
+canvas{display:block;border-radius:6px}
+#touch{position:absolute;inset:0;display:none;pointer-events:none}
+.touch.inplay #touch{display:block}
+#zone{position:absolute;left:0;top:calc(80px*var(--u,1));bottom:0;width:52%;pointer-events:auto}
+#stick{position:absolute;width:calc(128px*var(--u,1));height:calc(128px*var(--u,1));margin:calc(-64px*var(--u,1)) 0 0 calc(-64px*var(--u,1));border-radius:50%;background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.4);display:none;pointer-events:none}
+#knob{position:absolute;left:50%;top:50%;width:calc(56px*var(--u,1));height:calc(56px*var(--u,1));margin:calc(-28px*var(--u,1));border-radius:50%;background:rgba(255,255,255,.6)}
+#btns{position:absolute;right:calc(14px*var(--u,1));bottom:calc(14px*var(--u,1));width:calc(232px*var(--u,1));height:calc(196px*var(--u,1));pointer-events:none}
+.tb{position:absolute;pointer-events:auto;border-radius:50%;border:3px solid #2f241d;font:900 calc(15px*var(--u,1)) Nunito,sans-serif;color:#2f241d;opacity:.94;border-color:#2f241d;box-shadow:0 4px 0 #2f241d;touch-action:none;
+ background:conic-gradient(rgba(0,0,0,.5) calc(var(--cd,0)*360deg),rgba(0,0,0,0) 0),var(--c)}
+.tb:active,.tb.dn{transform:scale(.92)}
+#bDash{right:0;bottom:0;width:calc(96px*var(--u,1));height:calc(96px*var(--u,1));--c:#e8b84a}
+#bBark{right:calc(108px*var(--u,1));bottom:calc(6px*var(--u,1));width:calc(80px*var(--u,1));height:calc(80px*var(--u,1));--c:#e0775a}
+#bHerd{right:calc(30px*var(--u,1));bottom:calc(110px*var(--u,1));width:calc(80px*var(--u,1));height:calc(80px*var(--u,1));--c:#8fbf6a}
+/* telefon dik tutulursa: yan çevir uyarısı */
+#rot{display:none;position:fixed;inset:0;z-index:9;background:#15120e;color:#f4ead3;font:800 20px Nunito,sans-serif;text-align:center;place-items:center;padding:30px}
+@media (orientation:portrait) and (pointer:coarse){#rot{display:grid}}
+#toast{position:absolute;left:50%;top:84px;transform:translateX(-50%);background:rgba(34,31,27,.9);color:#f4ead3;padding:6px 16px;border-radius:20px;font-weight:800;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+</style>
+  <script type="module" crossorigin src="./assets/index-CArZk7Vh.js"></script>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+ <canvas id="c" width="960" height="540"></canvas>
+ <div id="touch">
+  <div id="zone"><div id="stick"><div id="knob"></div></div></div>
+  <div id="btns"><button class="tb" id="bHerd" data-a="herd">OTUR</button><button class="tb" id="bBark" data-a="bark">HAV</button><button class="tb" id="bDash" data-a="dash">DASH</button></div>
+ </div>
+ <div id="toast"></div>
+</div></div>
+<div id="rot"><div><div style="font-size:54px">📱↻</div>Oynamak için telefonu yan çevir</div></div>
+</body>
+</html>
