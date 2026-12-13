@@ -13,21 +13,24 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <title>Alfi ve Yavrular</title>
 <meta name="claude:search" content="Alfi ve Yavrular: köpek Alfi kayıp ördek yavrularını büyük Sabah Parkı haritasında toplayıp göletteki annelerine götürür. Gölet yuvası, dört görev, Kral Martı, yavru huyları ve tasma boncukları. Klavye, oyun kolu ve dokunmatik destekli.">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..900;1,9..144,600..900&family=Nunito:wght@600..900&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;height:100%;background:#15120e;color:#f6ecd9;font-family:Nunito,system-ui,sans-serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+/* Yazı: Shantell Sans (OFL, fonts/OFL-ShantellSans.txt) — gayriresmî ayarla sabitlenmiş "Alfi El" */
+@font-face{font-family:"Alfi El";src:url(./fonts/alfi-el-500.woff2) format("woff2");font-weight:500;font-display:block}
+@font-face{font-family:"Alfi El";src:url(./fonts/alfi-el-800.woff2) format("woff2");font-weight:800;font-display:block}
+html,body{margin:0;height:100%;background:#15120e;color:#f6ecd9;font-family:"Alfi El",system-ui,sans-serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #wrap{position:fixed;inset:0;display:grid;place-items:center}
 #stage{position:relative}
 canvas{display:block;border-radius:6px}
 #touch{position:absolute;inset:0;display:none;pointer-events:none}
 .touch.inplay #touch{display:block}
 #zone{position:absolute;left:0;top:calc(80px*var(--u,1));bottom:0;width:52%;pointer-events:auto}
-#stick{position:absolute;width:calc(128px*var(--u,1));height:calc(128px*var(--u,1));margin:calc(-64px*var(--u,1)) 0 0 calc(-64px*var(--u,1));border-radius:50%;background:rgba(255,255,255,.13);border:2px solid rgba(255,255,255,.4);display:none;pointer-events:none}
-#knob{position:absolute;left:50%;top:50%;width:calc(56px*var(--u,1));height:calc(56px*var(--u,1));margin:calc(-28px*var(--u,1));border-radius:50%;background:rgba(255,255,255,.6)}
+#stick{position:absolute;width:calc(128px*var(--u,1));height:calc(128px*var(--u,1));margin:calc(-64px*var(--u,1)) 0 0 calc(-64px*var(--u,1));border-radius:50%;background:rgba(244,236,216,.12);border:2px dashed rgba(244,236,216,.55);display:none;pointer-events:none}
+#knob{position:absolute;left:50%;top:50%;width:calc(56px*var(--u,1));height:calc(56px*var(--u,1));margin:calc(-28px*var(--u,1));border-radius:50%;background:rgba(244,236,216,.75);box-shadow:0 3px 6px rgba(28,18,8,.3)}
 #btns{position:absolute;right:calc(14px*var(--u,1));bottom:calc(14px*var(--u,1));width:calc(232px*var(--u,1));height:calc(196px*var(--u,1));pointer-events:none}
-.tb{position:absolute;pointer-events:auto;border-radius:50%;border:3px solid #2f241d;padding:0;font:900 calc(15px*var(--u,1)) Nunito,sans-serif;color:#2f241d;opacity:.94;border-color:#2f241d;box-shadow:0 4px 0 #2f241d;touch-action:none;
- background:conic-gradient(rgba(0,0,0,.5) calc(var(--cd,0)*360deg),rgba(0,0,0,0) 0),var(--c)}
-.tb:active,.tb.dn{transform:scale(.92)}
+.tb{position:absolute;pointer-events:auto;border-radius:47% 53% 50% 50%/52% 47% 53% 48%;border:2.5px solid rgba(43,36,32,.85);padding:0;font:800 calc(15px*var(--u,1)) "Alfi El",sans-serif;color:#2b2420;opacity:.95;box-shadow:0 5px 10px rgba(28,18,8,.4),inset 0 -5px 0 rgba(0,0,0,.13),inset 3px 4px 0 rgba(255,255,255,.28);touch-action:none;
+ background:conic-gradient(rgba(43,36,32,.55) calc(var(--cd,0)*360deg),rgba(0,0,0,0) 0),var(--c)}
+.tb:active,.tb.dn{transform:scale(.92) rotate(-3deg)}
+#bBark{border-radius:52% 48% 46% 54%/48% 54% 46% 52%}#bHerd{border-radius:50% 50% 45% 55%/55% 48% 52% 45%}
 #bDash{right:0;bottom:0;width:calc(96px*var(--u,1));height:calc(96px*var(--u,1));--c:#e8b84a}
 #bBark{right:calc(108px*var(--u,1));bottom:calc(6px*var(--u,1));width:calc(80px*var(--u,1));height:calc(80px*var(--u,1));--c:#e0775a}
 #bHerd{right:calc(30px*var(--u,1));bottom:calc(110px*var(--u,1));width:calc(80px*var(--u,1));height:calc(80px*var(--u,1));--c:#8fbf6a}
@@ -35,11 +38,11 @@ canvas{display:block;border-radius:6px}
 #bHerd svg{display:none}#bHerd[data-m=call] .i-call,#bHerd[data-m=sit] .i-sit,#bHerd[data-m=up] .i-up{display:block}
 #bHerd[data-m=call]{--c:#ffe066;animation:pulse .8s ease-in-out infinite alternate}@keyframes pulse{to{transform:scale(1.08)}}
 /* telefon dik tutulursa: yan çevir uyarısı */
-#rot{display:none;position:fixed;inset:0;z-index:9;background:#15120e;color:#f4ead3;font:800 20px Nunito,sans-serif;text-align:center;place-items:center;padding:30px}
+#rot{display:none;position:fixed;inset:0;z-index:9;background:#15120e;color:#f4ead3;font:800 20px "Alfi El",sans-serif;text-align:center;place-items:center;padding:30px}
 @media (orientation:portrait) and (pointer:coarse){#rot{display:grid}}
-#toast{position:absolute;left:50%;top:84px;transform:translateX(-50%);background:rgba(34,31,27,.9);color:#f4ead3;padding:6px 16px;border-radius:20px;font-weight:800;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+#toast{position:absolute;left:50%;top:84px;transform:translateX(-50%) rotate(-1.5deg);background:#f2c94c;color:#2b2420;padding:7px 22px;border-radius:2px;font-weight:800;font-size:15px;box-shadow:0 3px 6px rgba(28,18,8,.35);clip-path:polygon(0 0,100% 0,98.5% 20%,100% 40%,98.5% 60%,100% 80%,98.5% 100%,0 100%,1.5% 80%,0 60%,1.5% 40%,0 20%);opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
 </style>
-  <script type="module" crossorigin src="./assets/index-43hJWqFG.js"></script>
+  <script type="module" crossorigin src="./assets/index-_nCxTndU.js"></script>
 </head>
 <body>
 <div id="wrap"><div id="stage">
